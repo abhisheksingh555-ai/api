@@ -1,5 +1,18 @@
 import app from "./app.js";
+import connectdb from "./config/database.js";
+import env from "./config/env.js";
 
-app.listen(3000, () => {
-    console.log("Server is running on port 3000");
-});
+async function startServer() {
+    try {
+        await connectdb();
+        app.listen(env.PORT, () => {
+            console.log(`Server is running on port ${env.PORT}`);
+        });
+
+    } catch (err) {
+        console.error("Failed to start server:", err.message);
+        process.exit(1);
+    }
+}
+
+startServer();
