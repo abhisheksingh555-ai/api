@@ -13,4 +13,4 @@ const loginSchema = z.object({
         .max(72, "Password must not exceed 72 characters")
 });
 
-export default registerSchema;
+export default loginSchema;
